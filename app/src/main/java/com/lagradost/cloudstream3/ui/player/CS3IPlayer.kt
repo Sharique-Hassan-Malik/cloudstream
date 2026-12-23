@@ -663,6 +663,10 @@ class CS3IPlayer : IPlayer {
 
     private var currentSubtitleOffset: Long = 0
 
+    // Not in the companion object, as another player (e.g. the trailer) can be released after this one is loaded
+    private var currentSubtitleDecoder: CustomSubtitleDecoderFactory? = null
+    private var currentTextRenderer: TextRenderer? = null
+
     override fun setSubtitleOffset(offset: Long) {
         currentSubtitleOffset = offset
         CustomDecoder.subtitleOffset = offset
@@ -1010,9 +1014,6 @@ class CS3IPlayer : IPlayer {
                 .build()
             return trackSelector
         }
-
-        private var currentSubtitleDecoder: CustomSubtitleDecoderFactory? = null
-        private var currentTextRenderer: TextRenderer? = null
     }
 
     private fun getCurrentTimestamp(writePosition: Long? = null): VideoSkipStamp? {
